@@ -213,8 +213,8 @@
     },
     {
       "path": "coloring/manga_colorize_litert_fp16.tflite",
-      "size_bytes": 61736392,
-      "sha256": "95bb6d0a3727f34f1aec4586fad35679bc7a14305408c9c137705c9ced0633d1",
+      "size_bytes": 61735120,
+      "sha256": "02cc49580777f5d6c8f9ed7ec682059339d63353cc174a2af9334c24658ba76f",
       "source_url": "https://huggingface.co/Faridzar/manga-colorization-v2-onnx/resolve/main/manga-colorize-fp16.onnx",
       "convert": {
         "script": "scripts/converters/convert_colorizer_litert.py",
