@@ -36,7 +36,6 @@
 -keep class eu.kanade.translation.engines.vision.ocr.PaddleOcrV6SmallEngine { *; }
 -keep class eu.kanade.translation.engines.coloring.NpuMangaColorizationEngine { *; }
 -keep class eu.kanade.translation.engines.coloring.LiteRtMangaColorizationEngine { *; }
--keep class eu.kanade.translation.engines.coloring.OnnxMangaColorizationEngine { *; }
 -keep class eu.kanade.translation.engines.coloring.PageColorDetector { *; }
 -keep class eu.kanade.translation.engines.coloring.PageColorDetector$* { *; }
 -keep class eu.kanade.translation.engines.runtime.onnx.DeviceCapability { *; }
@@ -50,7 +49,6 @@
 -keep class eu.kanade.translation.engines.vision.webtoon.WebtoonSlidingDetector { *; }
 -keep class eu.kanade.translation.engines.vision.webtoon.WebtoonSlidingDetector$* { *; }
 -keep class eu.kanade.translation.engines.vision.ocr.Ocr48pxCtcEngine { *; }
--keep class eu.kanade.translation.engines.vision.ocr.MangaOcrEngine { *; }
 -keep class eu.kanade.translation.engines.vision.ocr.MlKitRoiOcrEngine { *; }
 -keep class eu.kanade.translation.engines.coloring.FallbackColorizationEngine { *; }
 -keep class eu.kanade.translation.engines.coloring.MangaColorizationImageProcessing { *; }

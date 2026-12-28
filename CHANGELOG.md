@@ -14,6 +14,61 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 
 All notable changes since the fork merge of **[Houri](https://github.com/PineappleTwilight/komikku-pineapple)** (`v1.25.3`) and **[TachiyomiATVibe](https://github.com/KimreneOuk/TachiyomiATVibe)**.
 
+### [2026-12-27] — Colorization Optimization, LiteRT GPU FP16 Default & ONNX Colorizer Removal (-30.1 MB)
+#### Removed
+- **ONNX CPU Colorizer (`coloring/manga_colorize_int8.onnx`, 30.14 MB)**: removed `OnnxMangaColorizationEngine`, `MangaColorizationOnnxSession`, `ColorizationModel.MANGA_COLORIZATION_V2_ONNX_CPU`, and its manifest/asset/UI/ProGuard entries (replaced by `LiteRT GPU FP16` at 1.9 s/page and `LiteRT CPU W8A8` at 6.3 s/page — 7× faster with lower RAM than ONNX CPU's 45.8 s/page).
+#### Changed
+- **Default colorization backend (`ColorizationModel`, `HardwareAutoProfiler`, `TranslationOptions`)**: prioritized **`MANGA_COLORIZATION_V2_LITERT_GPU_FP16`** (>50 dB, ~1.90 s/page, 5.2 s init, 708 MB PSS) over `NPU W8A16` (whose LiteRT 2.3.2 JIT compilation takes ~121 s on Snapdragon 7s Gen 2 without a persistent compiler cache option in `Environment.Option`). Existing ONNX preferences automatically fall back to `MANGA_COLORIZATION_V2_LITERT_GPU_FP16`.
+#### Improved
+- **Pure-white speech bubble protection (`AgslChromaCombiner`, `CpuChromaCombiner`)**: extended `protectPaperMargins` with interior pure-white protection (`smoothstep(0.972, 0.994, gray)`), eliminating cream/blue tinting inside cleaned speech bubbles and dark-border halos while preserving bright skin tones (`gray <= 0.96`).
+- **FFDNet desaturation compensation (`MangaColorizationPreprocessor`, `LiteRtMangaColorizationEngine`, `NpuMangaColorizationEngine`)**: blended FFDNet-denoised luminance 60/40 with the original area-resampled plane and added a `1.25×` compensatory saturation multiplier when FFDNet is active, preserving clean bubbles/screentones without washing out colors.
+- **Color page auto-skip (`PageColorDetector`)**: tightened spot-color accent thresholds (`chroma >= 96`, `sat >= 0.65`, `ratio >= 1.5%`) to avoid skipping grayscale pages with muted accents, and added sparse colored-illustration detection on pure-white credit pages (`nonPaperRatio <= 35%`, `nonPaperColorfulRatio >= 25%`).
+
+### [2026-12-27] — 30-Page Trilingual Audit Fixes (Chinese OCR Default, Script Detector, Bubble Contrast & Watermarks)
+#### Fixed
+- **Chinese → Japanese script-mismatch false overrides (`ScriptLanguageDetector`)**: page-level override from `CHINESE` to `JAPANESE` now requires at least 6 kana characters and ≥15% kana ratio over total CJK (`kana / (kana + han)`), preventing 2 stray Japanese SFX characters (e.g. `ベトッ`) or OCR confusions from flipping an entire Chinese manga page to `sl=ja`. Isolated pure-kana SFX blocks still resolve to Japanese via block-level detection (≥20% kana ratio).
+- **Dark/saturated colored bubble text contrast (`RenderColorEstimator`)**: raised `DARK_BG_LUMA` threshold from `85f` to `125f` (WCAG equilibrium for saturated blue/red/purple speech bubbles while keeping mid-gray `128` snapped to black) and bumped `COLOR_ESTIMATOR_VERSION` to `2`.
+- **Colloquial scanlator credits & redistribution lines (`ScanlatorWatermarkFilter`)**: expanded credit prefix and redistribution regexes to filter lines like `"This one was proofread by: ..."` and `"Repost it, vandalize it, ..."`.
+#### Changed
+- **Chinese default OCR (`OcrModelCatalog`, `TranslationPreferences`, `HardwareAutoProfiler`)**: set `PaddleOCR v6 small` (`OcrModel.PADDLEOCR_V6_SMALL`) as the default OCR for `CHINESE` (fixing reversed vertical CJK columns from ML Kit) and aligned `HardwareAutoProfiler` Korean preset to `MLKIT` (since `PP-OCRv6_manga` has no Hangul).
+
+### [2026-12-27] — Remove MangaOCR Mobile & Enforce CharSpot v2 Small as Japanese Default
+#### Removed
+- **MangaOCR Mobile (`ogkalu/manga-ocr-mobile`, ~64.7 MB)**: removed `MangaOcrEngine`, `MangaOcrHallucinationDetector`, `OcrModel.MANGAOCR`, `TranslationTraceModel.MANGA_OCR`, `ocr/{encoder,decoder_init,decoder_step}.onnx` + `ocr/vocab.txt` from `scripts/models.manifest` and bundled assets, and legacy MangaOCR UI/proguard/test entries.
+#### Changed
+- **Japanese default OCR (`OcrModelCatalog`, `TranslationPreferences`, `HardwareAutoProfiler`)**: **CharSpot v2 Small** (`OcrModel.MANGA_OCR_CHARSPOT_V2_SMALL`) is now the sole default Japanese OCR across preferences, catalog, and `HardwareAutoProfiler.applyTierPreset`. Existing user preferences pointing to `MANGAOCR` automatically fall back to `MANGA_OCR_CHARSPOT_V2_SMALL` via `PreferenceStore.getEnum`.
+
+### [2026-12-27] — PP-OCRv6_manga v0.3 Upgrade (ONNX + LiteRT FP16)
+#### Changed
+- **Upgraded `PP-OCRv6_manga` from v0.2 → v0.3** (`Kellenok/PP-OCRv6_manga` @ `d6583899`, Apache-2.0): updated `det/inference.onnx` (FP32), `inference.onnx` (FP16), `PP-OCRv6_small_rec.txt` (expanded to 19,053 symbols / 100% JIS X 0208 Level 1 & 2, +345 rare kanji), and all 6 LiteRT FP16 models (`manga_det_960_fp16.tflite` + `manga_rec_{160,320,480,640,1600}_fp16.tflite`, cosine similarity ≥ 0.999968 and 1.000 top-1 frame agreement vs FP32 ONNX) via new reproducible converter `scripts/converters/convert_paddle_v6_litert.py`.
+- **`PaddleOcrV6SmallEngine` (`PaddleOcrV6LiteRtRunner`)**: replaced hardcoded `classCount = 18710` with dynamic derivation from the LiteRT output tensor (`outputFloats.size / timeSteps`, supporting v0.3's 19,055 classes and future dictionaries).
+- **`DbPostProcess` & `OnnxModelStore`**: updated default `UNCLIP_RATIO` to `1.5f` (matching v0.3 reference) and bumped `MODEL_ASSET_VERSION` to `ppocrv6-manga-v0.3-2026-12-27`.
+
+### [2026-12-27] — Spanning Strip Suppression, Stacked Bubble Layout Fix & CharSpot v2 Post-Processing (`81ac380`)
+#### Fixed
+- **Spurious vertical spanning-strip suppression (`BoxGeometry`, `OcrBlockDeduplication`)**: added `BoxGeometry.findSpanningStripContainerIndices` to drop extreme-aspect-ratio detector strips (`AR >= 5.0`, length `>= 350 px`) that cut across ≥ 2 distinct speech bubbles, eliminating ghost overlapping text and cross-panel over-erasure while keeping legitimate isolated vertical bubbles intact.
+- **Vertically stacked horizontal bubble collisions (`TextLayoutPlanner`)**: obstacle clipping now compares horizontal and vertical slices and picks the larger usable area, preventing vertically stacked horizontal chat bubbles from rendering on top of each other.
+- **CharSpot v2 Japanese post-processing (`MangaOcrCharspotEngine`)**:
+  - Added `isLikelyJapaneseNoiseHallucination` to filter garbled ASCII/mixed hallucinations on tiny background crops (keyboards, spines, shop signs) while keeping legitimate short manga tokens (`DQ`, `MH`, `OK`) and Japanese dialogue.
+  - Added `normalizeJapaneseMangaText` to convert `う゛`/`ウ゛` → `ゔ`/`ヴ`, strip standalone dakuten (`゛`) after non-dakuten kana (`あ゛`, `イ゛`, `え゛`), and collapse excessive `♡`/`…` runs that previously triggered ML Kit translation repetition loops.
+
+### [2026-12-26] — CharSpot v2 Small & Nano Japanese OCR Integration (`909cfe3`)
+#### Added
+- **CharSpot v2 OCR Engine (`MangaOcrCharspotEngine`)**: integrated `muscgab/manga-ocr-charspot` **v2 Small** (`model_fast.onnx`, 41.9 MB) and **v2 Nano** (`model.onnx`, 7.8 MB) with `vocab.json` (Apache-2.0) in `OnnxModelStore`, `RoiPageRecognitionEngine`, `TranslationOptions`, `TranslationTrace`, and `scripts/models.manifest` (50 manifest entries total).
+- **CharSpot v2 Optimizations**: on-disk ORT optimized graph caching (`*.ort_opt.onnx`), per-character/block confidence filtering (`MIN_CHAR_SCORE = 0.18`, `MIN_BLOCK_CONFIDENCE = 0.22`, `MIN_SHORT_BLOCK_CONFIDENCE = 0.30`), mild unsharp mask on downscaled crops (`scale < 0.6`), and large dense horizontal paragraph splitting (`recognizeLargeHorizontalBlock` via `paddleDet` lines with luminance-contrast ink-valley projection fallback).
+- **Unit tests**: added `MangaOcrCharspotEngineTest` and updated `OcrModelCatalogTest`.
+
+#### Changed
+- **Japanese default OCR (`OcrModelCatalog`, `TranslationPreferences`)**: promoted **CharSpot v2 Small** to the default OCR for Japanese (`CharSpot v2 Small` → `CharSpot v2 Nano` → `MangaOCR` → `OCR 48px CTC` / `PaddleOCR v6 small` → `ML Kit`), cutting Japanese OCR time by ~58% vs MangaOCR on Redmi Note 13 Pro 5G.
+
+### [2026-12-25] — Colorization NPU W8A16, GPU FP16, Guided 8MP Chroma & Spread Tiling (`a236724`, `21b0ce4`)
+#### Added
+- **Native NHWC LiteRT Colorization (`convert_colorizer_litert.py`)**: added `manga_colorize_litert_npu_w8a16.tflite` (NPU 16-bit activations, 48.72 dB PSNR vs ONNX FP32), `manga_colorize_litert_fp16.tflite` (LiteRT GPU FP16 with OpenCL group alignment), and `manga_colorize_litert_w8a8.tflite` (41.99 dB CPU XNNPACK).
+- **Guided 8 MP Chroma & Spread Tiling**: upgraded `AgslChromaCombiner` and `CpuChromaCombiner` with Joint Bilateral + gradient-flatness guided chroma upsampling, horizontal double-page spread cosine tiling (`colorizeWideSpreadTiled`), universal FFDNet pre-denoising, and `ChapterColorPaletteHints`.
+
+#### Fixed
+- **Blank OCR blocks & wide-spread buffer (`21b0ce4`)**: stripped blank OCR blocks in `RoiPageRecognitionEngine` and fixed wide-spread tile buffer dimensions in `MangaColorizationImageProcessing`.
+
 ### [2026-12-21] — OCR 48px CTC Improvements, LiteRT FP16 CPU Backend & v2 Pipeline Hardening (`fe5f829`)
 #### Added
 - **OCR 48px CTC LiteRT FP16 CPU backend (`litert_xnnpack`)**: added `initializeLiteRt(...)`, `Ocr48pxCtcTiming`, and automatic LiteRT detection/loading in `Ocr48pxCtcEngine`, `OnnxModelStore` (`ensureOcr48pxCtcLiteRt`), and `RoiPageRecognitionEngine` with automatic fallback to ONNX INT8 CPU.

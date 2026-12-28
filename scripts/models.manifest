@@ -32,30 +32,6 @@
       "source_url": "https://github.com/KimreneOuk/TachiyomiATVibe/releases/download/inpainting-fp16-v1/aot_512_regen_gap_fp16.tflite"
     },
     {
-      "path": "ocr/decoder_init.onnx",
-      "size_bytes": 24875052,
-      "sha256": "612f97e22848620fb36fcac611467689cb4213d91f2d84f6a19042ad57d475f1",
-      "source_url": "https://huggingface.co/ogkalu/manga-ocr-mobile/resolve/aa0d7d3199f5843f8f5d743f85b44098c8e3ac98/decoder_init.onnx"
-    },
-    {
-      "path": "ocr/decoder_step.onnx",
-      "size_bytes": 22776797,
-      "sha256": "a244b814a3a669190f9eae737960997633597cfa055fa186347e872bee834bc9",
-      "source_url": "https://huggingface.co/ogkalu/manga-ocr-mobile/resolve/aa0d7d3199f5843f8f5d743f85b44098c8e3ac98/decoder_step.onnx"
-    },
-    {
-      "path": "ocr/encoder.onnx",
-      "size_bytes": 17070003,
-      "sha256": "d1fb455a07c1508cc56a4f4e15e2ed74aca9a4d78fd220ecc0ff39625d67e1b3",
-      "source_url": "https://huggingface.co/ogkalu/manga-ocr-mobile/resolve/aa0d7d3199f5843f8f5d743f85b44098c8e3ac98/encoder.onnx"
-    },
-    {
-      "path": "ocr/vocab.txt",
-      "size_bytes": 37193,
-      "sha256": "879d9a69df070dbdf143f64bb3daf73d367741980f18a2f6d08a12e68a598a11",
-      "source_url": "https://huggingface.co/ogkalu/manga-ocr-mobile/resolve/aa0d7d3199f5843f8f5d743f85b44098c8e3ac98/vocab.txt"
-    },
-    {
       "path": "ocr/charspot-v2/charspot_v2_small.onnx",
       "size_bytes": 41860935,
       "sha256": "8b1c47c01ae7bdf3504f358a3e170b69bb1a7e2d93e7374391d7d71b8ac112c0",
@@ -75,27 +51,21 @@
     },
     {
       "path": "ocr/paddle-v6-small/inference.onnx",
-      "size_bytes": 10632516,
-      "sha256": "bdb358216a4715494a7eab1932a2e10b340231320f846c21cb5d1f9df7c2df8c",
-      "source_url": "https://huggingface.co/Kellenok/PP-OCRv6_manga/resolve/d090c421598eadd2e179ad62c29ff0767492072c/rec/manga_rec_v0.2_fp16.onnx"
+      "size_bytes": 10715828,
+      "sha256": "ecf4156045b2e87d45158768852afeb210c5f2e8fc4dbfdb4bb4e5836b136c8d",
+      "source_url": "https://huggingface.co/Kellenok/PP-OCRv6_manga/resolve/d65838996a00ef6b1c73ca3a700d7a8c5fbbef8a/rec/manga_rec_fp16.onnx"
     },
     {
       "path": "ocr/paddle-v6-small/PP-OCRv6_small_rec.txt",
-      "size_bytes": 74947,
-      "sha256": "b5f2bfe2bdd9448429e3e82b51c789775d9b42f2403d082b00662eb77e401c5d",
-      "source_url": "https://huggingface.co/Kellenok/PP-OCRv6_manga/resolve/d090c421598eadd2e179ad62c29ff0767492072c/ppocrv6_dict.txt"
+      "size_bytes": 76327,
+      "sha256": "4f0f8971ecb95e3a4d278985d6eaac154413e81fda0b4c941db17389580e9e9b",
+      "source_url": "https://huggingface.co/Kellenok/PP-OCRv6_manga/resolve/d65838996a00ef6b1c73ca3a700d7a8c5fbbef8a/ppocrv6_dict.txt"
     },
     {
       "path": "ocr/paddle-v6-small/det/inference.onnx",
-      "size_bytes": 1819296,
-      "sha256": "a01040d1acec451afbcb90e48727a53cf26b8dfda4fd840c2640ae5f26bb2636",
-      "source_url": "https://huggingface.co/Kellenok/PP-OCRv6_manga/resolve/d090c421598eadd2e179ad62c29ff0767492072c/det/manga_det_v0.2_fp16.onnx",
-      "convert": {
-        "script": "scripts/converters/convert_colorizer_fp32.py",
-        "source_filename": "manga_det_v0.2_fp16.onnx",
-        "source_size_bytes": 962358,
-        "source_sha256": "8a76c2ccfc71ae68b2a812c00bf8ee917319cb737f7c6e035517c85074c779df"
-      }
+      "size_bytes": 1816958,
+      "sha256": "97c434ae8deaad83513fb132b605d5085a3af8ffac2cb15e2aa096815c206172",
+      "source_url": "https://huggingface.co/Kellenok/PP-OCRv6_manga/resolve/d65838996a00ef6b1c73ca3a700d7a8c5fbbef8a/det/manga_det.onnx"
     },
     {
       "path": "segmentation/manga109_bubble_int8.onnx",
@@ -111,45 +81,81 @@
     },
     {
       "path": "ocr/paddle-v6-small/litert/manga_det_960_fp16.tflite",
-      "size_bytes": 945516,
-      "sha256": "b724fe2e1a854620f1e685f0988264cbd1e4953281c55c78f58ae96d69888aff",
-      "source_url": "https://github.com/KimreneOuk/TachiyomiATVibe/releases/download/paddle-ocr-litert-v1/manga_det_960_fp16.tflite"
+      "size_bytes": 979652,
+      "sha256": "0d618c5f4bee316dd04d91a30eb3a484b8d73b1ebdade2f6dc232fb7ac7c93a9",
+      "source_url": "https://huggingface.co/Kellenok/PP-OCRv6_manga/resolve/d65838996a00ef6b1c73ca3a700d7a8c5fbbef8a/det/manga_det.onnx",
+      "convert": {
+        "script": "scripts/converters/convert_paddle_v6_litert.py",
+        "source_filename": "manga_det.onnx",
+        "source_size_bytes": 1816958,
+        "source_sha256": "97c434ae8deaad83513fb132b605d5085a3af8ffac2cb15e2aa096815c206172"
+      }
     },
     {
       "path": "ocr/paddle-v6-small/litert/manga_rec_1600_fp16.tflite",
-      "size_bytes": 10620216,
-      "sha256": "8200c7f97f0d63b321a29c737337b8a564540689e13f37bf041c983a7bc07e2d",
-      "source_url": "https://github.com/KimreneOuk/TachiyomiATVibe/releases/download/paddle-ocr-litert-v1/manga_rec_1600_fp16.tflite"
+      "size_bytes": 10733732,
+      "sha256": "982db4cc562457772c66cc1e276b6cb92ea52b04e5682020a4937bafe80fd6a6",
+      "source_url": "https://huggingface.co/Kellenok/PP-OCRv6_manga/resolve/d65838996a00ef6b1c73ca3a700d7a8c5fbbef8a/rec/manga_rec.onnx",
+      "convert": {
+        "script": "scripts/converters/convert_paddle_v6_litert.py",
+        "source_filename": "manga_rec.onnx",
+        "source_size_bytes": 21334702,
+        "source_sha256": "5288bd221a9a047c6b7d1ff56bb98de8c875fb613df98ebe8754946448bda540"
+      }
     },
     {
       "path": "ocr/paddle-v6-small/litert/manga_rec_160_fp16.tflite",
-      "size_bytes": 10619924,
-      "sha256": "31aa784492b265c6e887c41e37bfd0e4dba542184ab3498fbc61e587d8671bda",
-      "source_url": "https://github.com/KimreneOuk/TachiyomiATVibe/releases/download/paddle-ocr-litert-v1/manga_rec_160_fp16.tflite"
+      "size_bytes": 10733732,
+      "sha256": "d240053b135ca52f0277f76a797dd31cc79af5158d11400e1863de59732f8302",
+      "source_url": "https://huggingface.co/Kellenok/PP-OCRv6_manga/resolve/d65838996a00ef6b1c73ca3a700d7a8c5fbbef8a/rec/manga_rec.onnx",
+      "convert": {
+        "script": "scripts/converters/convert_paddle_v6_litert.py",
+        "source_filename": "manga_rec.onnx",
+        "source_size_bytes": 21334702,
+        "source_sha256": "5288bd221a9a047c6b7d1ff56bb98de8c875fb613df98ebe8754946448bda540"
+      }
     },
     {
       "path": "ocr/paddle-v6-small/litert/manga_rec_320_fp16.tflite",
-      "size_bytes": 10620732,
-      "sha256": "38c845de888421b3a017e510e7ae23ca36a61c5642d3906a010e6cbbe2926add",
-      "source_url": "https://github.com/KimreneOuk/TachiyomiATVibe/releases/download/paddle-ocr-litert-v1/manga_rec_320_fp16.tflite"
+      "size_bytes": 10733732,
+      "sha256": "466fe53a89fce7cd3734c768d4c849967f243d4b4c268acf783028ccb0e52346",
+      "source_url": "https://huggingface.co/Kellenok/PP-OCRv6_manga/resolve/d65838996a00ef6b1c73ca3a700d7a8c5fbbef8a/rec/manga_rec.onnx",
+      "convert": {
+        "script": "scripts/converters/convert_paddle_v6_litert.py",
+        "source_filename": "manga_rec.onnx",
+        "source_size_bytes": 21334702,
+        "source_sha256": "5288bd221a9a047c6b7d1ff56bb98de8c875fb613df98ebe8754946448bda540"
+      }
     },
     {
       "path": "ocr/paddle-v6-small/litert/manga_rec_480_fp16.tflite",
-      "size_bytes": 10620120,
-      "sha256": "6ab850de89c4dd0865e728d8cb1974cfb08a712e21fa9d53fcea41d1bc48b0bb",
-      "source_url": "https://github.com/KimreneOuk/TachiyomiATVibe/releases/download/paddle-ocr-litert-v1/manga_rec_480_fp16.tflite"
+      "size_bytes": 10733732,
+      "sha256": "126c2e147a3db4134336861a2a022e4ab7397aed0084d4829da7d97b9b476a4e",
+      "source_url": "https://huggingface.co/Kellenok/PP-OCRv6_manga/resolve/d65838996a00ef6b1c73ca3a700d7a8c5fbbef8a/rec/manga_rec.onnx",
+      "convert": {
+        "script": "scripts/converters/convert_paddle_v6_litert.py",
+        "source_filename": "manga_rec.onnx",
+        "source_size_bytes": 21334702,
+        "source_sha256": "5288bd221a9a047c6b7d1ff56bb98de8c875fb613df98ebe8754946448bda540"
+      }
     },
     {
       "path": "ocr/paddle-v6-small/litert/manga_rec_640_fp16.tflite",
-      "size_bytes": 10620684,
-      "sha256": "a2667f577bf9259f89acdf73fac552e92341ea655b5f767a1dae94dedfe8bc15",
-      "source_url": "https://github.com/KimreneOuk/TachiyomiATVibe/releases/download/paddle-ocr-litert-v1/manga_rec_640_fp16.tflite"
+      "size_bytes": 10733732,
+      "sha256": "d703ed4791e91cf94170246716218a32374a7a6ad460952190f534fa7e4ac69e",
+      "source_url": "https://huggingface.co/Kellenok/PP-OCRv6_manga/resolve/d65838996a00ef6b1c73ca3a700d7a8c5fbbef8a/rec/manga_rec.onnx",
+      "convert": {
+        "script": "scripts/converters/convert_paddle_v6_litert.py",
+        "source_filename": "manga_rec.onnx",
+        "source_size_bytes": 21334702,
+        "source_sha256": "5288bd221a9a047c6b7d1ff56bb98de8c875fb613df98ebe8754946448bda540"
+      }
     },
     {
       "path": "ocr/paddle-v6-small/litert/PP-OCRv6_small_rec.txt",
-      "size_bytes": 74947,
-      "sha256": "b5f2bfe2bdd9448429e3e82b51c789775d9b42f2403d082b00662eb77e401c5d",
-      "source_url": "https://github.com/KimreneOuk/TachiyomiATVibe/releases/download/paddle-ocr-litert-v1/PP-OCRv6_small_rec.txt"
+      "size_bytes": 76327,
+      "sha256": "4f0f8971ecb95e3a4d278985d6eaac154413e81fda0b4c941db17389580e9e9b",
+      "source_url": "https://huggingface.co/Kellenok/PP-OCRv6_manga/resolve/d65838996a00ef6b1c73ca3a700d7a8c5fbbef8a/ppocrv6_dict.txt"
     },
     {
       "path": "fumeto/encoder.int8.onnx",
@@ -185,18 +191,6 @@
         "source_filename": "decoder-spm.model",
         "source_size_bytes": 263858,
         "source_sha256": "727ebc8b3f8c5acba88c9d49300a77e9792f6bf1526288121c67b104b7384eb0"
-      }
-    },
-    {
-      "path": "coloring/manga_colorize_int8.onnx",
-      "size_bytes": 31608669,
-      "sha256": "1b85c65679b0a1f151669808920d667668fb53965e0e77508b0edd04c5b3d2f6",
-      "source_url": "https://huggingface.co/Faridzar/manga-colorization-v2-onnx/resolve/main/manga-colorize-fp16.onnx",
-      "convert": {
-        "script": "scripts/converters/convert_colorizer_int8.py",
-        "source_filename": "manga-colorize-fp16.onnx",
-        "source_size_bytes": 61650260,
-        "source_sha256": "39660d0047ea6f1a0ddee6aa89054997f95ea566f4d56ff762f66dbcf1a1a7ef"
       }
     },
     {
